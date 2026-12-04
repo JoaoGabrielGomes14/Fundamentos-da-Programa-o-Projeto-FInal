@@ -1,5 +1,5 @@
 from graphics import GraphWin, Point, Polygon, Text,Image,Line,Circle
-from config.types_config import ButtonSettings, ButtonStyle,CharacterSettings,TargetSettings
+from config.types_config import ButtonSettings, ButtonStyle,CharacterSettings,TargetSettings,BallSettings
 import random
 from graphical_logic.trajectory_math import line
 import math

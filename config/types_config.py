@@ -83,6 +83,13 @@ class TargetSettings():
     fill: str = "blue"
     image: str | None = None #we will probably check for one or the other, it doesnt make a lot of sense to have both in one target, either image or color
 
+@dataclass(frozen=True,slots=True,kw_only=True)
+class BallSettings():
+    radius: float
+    color: str | None
+    physical_body: bool
+    image: str | None = None
+
 
 @dataclass(frozen=True,slots=True,kw_only=True)
 class Scenario():
