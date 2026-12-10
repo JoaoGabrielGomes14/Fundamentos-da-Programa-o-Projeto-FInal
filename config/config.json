@@ -17,8 +17,11 @@
     "scenario1": {
         "window": {"title": "Cenario 1", "width": 640, "height": 480, "background": "white",
                    "x_min": -10, "y_min": -10, "world_width": 220, "world_height": 165},
-        "physics": {"fps": 30},
-        "hud": {"score_position": [25, 135]},
+        "physics": {"fps": 30, "gravity":25, "initial_angle":45, "initial_speed":40,
+                    "step_angle":2, "step_speed": 5, "min_angle":0, "max_angle":84,
+                    "min_speed": 20, "max_speed":160, "ball_radius":0.5, "ball_color": "yellow", 
+                    "scale_arrow":0.2, "ground_y": 0    },
+        "hud": {"score_position": [25, 135], "aim_color": "green", "score_color": "black"},
         "buttons": [
             {"id": "quit", "shape": "rect", "label": "QUIT", "center": [5, 147], "width": 22, "heigth": 10}
         ],

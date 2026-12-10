@@ -89,6 +89,10 @@ class BallSettings():
     color: str | None
     physical_body: bool
     image: str | None = None
+    gravity: float = 9.8
+    substeps : int = 4 # adicionei isto só para testar uma coisa, quero ver se a trajetória fica mais smooth
+    collides : bool = False
+
 
 
 @dataclass(frozen=True,slots=True,kw_only=True)

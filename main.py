@@ -1,6 +1,9 @@
 from orchestrator.orchestrator import Orchestrator
 from scenarios.scenario_2 import run_scenario_2
+from scenarios.scenario_1 import run_scenario_1
 
 if __name__ == "__main__":
-    orchestrator = Orchestrator({"2": run_scenario_2})
+    orchestrator = Orchestrator({"1": run_scenario_1,"2": run_scenario_2})
     orchestrator.start_orchestrator()
+
+
