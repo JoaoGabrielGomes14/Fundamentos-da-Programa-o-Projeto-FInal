@@ -40,9 +40,21 @@ def load_scenario(name: str, path: str = "config/config.json") -> Scenario:
     if "trajectory_area" in data:
         trajectory_area = tuple(data["trajectory_area"])
 
+    build_area = None
+    if "build_area" in data:
+        build_area = tuple(data["build_area"])
+
+    walls: list[tuple[tuple[float, float], ...]] = []
+    for wall in data.get("walls", []):
+        wall_points: list[tuple[float, float]] = []
+        for point in wall:
+            wall_points.append((point[0], point[1]))
+        walls.append(tuple(wall_points))
+
     return Scenario(title=name, window=window, buttons=tuple(buttons),
                     physics=data.get("physics", {}), hud=data.get("hud", {}),
-                    character=character, targets=targets, trajectory_area=trajectory_area)
+                    character=character, targets=targets, trajectory_area=trajectory_area,
+                    build_area=build_area, walls=tuple(walls))
 
 
 

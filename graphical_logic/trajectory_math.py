@@ -1,5 +1,5 @@
 import math
-from graphics import Point
+from graphics import Point,Line
 #assigment asks for for it to run in a simulated size, here is 1,2  . we then convert it to the pixel size for graphical logic
 #line and arc are helpers to build the other shapes.
 
@@ -104,3 +104,26 @@ def scale_to_area(points: list[tuple[float,float]], area: tuple[float, float, fl
     sy = (y_max - y_min) / SIMULATION_Y
     
     return [Point(x_min + x * sx, y_min + y * sy) for x, y in points]
+
+
+
+
+
+def draw_bow(window, origin: Point, angle: float, speed:float,
+             scale: float, color: str, old_arrow: Line |None)->Line:
+    #this function was made to create que an aim line, and i think that while the user is aiming i'll just get rid the "old arrow" by undrawing it: i'm not sure if this thing will work
+    # the length of seta is represented by the speed
+    if old_arrow is not None:
+        old_arrow.undraw()
+    radian = math.radians(angle)
+    end = Point(origin.getX() + speed * scale*math.cos(radian), 
+                origin.getY() + speed * scale * math.sin(radian))
+    arrow = Line(origin, end)
+    arrow.setArrow("last")
+    arrow.setOutline(color)
+    arrow.setWidth(3)
+    arrow.draw(window) 
+    return arrow 
+
+
+
