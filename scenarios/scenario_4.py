@@ -1,6 +1,4 @@
 #scenario 4 , one new class, phisical boayd, we draw the body and then it interatics with otehr bojects such as ball:wq
-
-
 from graphics import Circle, GraphicsError, Line, Point, Rectangle, Text, update
 from config.loader import load_scenario
 from config.types_config import BallSettings
@@ -14,15 +12,15 @@ def run_scenario_4() -> None:
     if scenario.character is None or scenario.targets is None or scenario.build_area is None:
         raise ValueError("scenario 4 is missing character, targets or build_area in the config")
     physics = scenario.physics
-    hud = scenario.hud
-    fps: int = physics["fps"]
-    frame_time: float = 1 / fps
-    ground_y: float = physics["ground_y"]
+    display = scenario.hud
+    frames_per_second: int = physics["fps"]
+    frame_time: float = 1 / frames_per_second
     restitution: float = physics["restitution"]
-    max_points: int = physics["max_points"]
-    min_point_distance: float = physics["min_point_distance"]
-    x_min, x_max = scenario.window.x_min, scenario.window.x_max
-    build_x_min, build_y_min, build_x_max, build_y_max = scenario.build_area
+    maximum_points: int = physics["maximum_points"]
+    minimum_point_distance: float = physics["minimum_point_distance"]
+    window_left = scenario.window.x_min
+    window_right = scenario.window.x_max
+    build_left, build_bottom, build_right, build_top = scenario.build_area
 
     ball_settings = BallSettings(
         radius=physics["ball_radius"],
@@ -33,8 +31,8 @@ def run_scenario_4() -> None:
         collides=True
     )
 
-    build_box = Rectangle(Point(build_x_min, build_y_min), Point(build_x_max, build_y_max))  #where you can draw
-    build_box.setOutline(hud["build_area_color"])
+    build_box = Rectangle(Point(build_left, build_bottom), Point(build_right, build_top))
+    build_box.setOutline(display["build_area_color"])
     build_box.draw(window)
 
     buttons: dict[str, Button] = {}
@@ -49,27 +47,27 @@ def run_scenario_4() -> None:
 
     shapes: list[PhysicalBody] = []
     for wall_points in scenario.walls:
-        shapes.append(PhysicalBody(window, list(wall_points), hud["wall_color"], restitution))
+        shapes.append(PhysicalBody(window, list(wall_points), display["wall_color"], restitution))
 
-    message = Text(Point(*hud["message_position"]), f"Clica na zona azul para por pontos (max {max_points}), depois Pronto")
-    message.setTextColor(hud["message_color"])
+    building_message = f"Clica na zona azul para por pontos (maximo {maximum_points}), depois Pronto"
+    message = Text(Point(*display["message_position"]), building_message)
+    message.setTextColor(display["message_color"])
     message.draw(window)
-    score = Text(Point(*hud["score_position"]), "Tiros: 0   Acertos: 0   Pontos: 0")
-    score.setTextColor(hud["message_color"])
+    score = Text(Point(*display["score_position"]), "Tiros: 0   Acertos: 0   Pontos: 0")
+    score.setTextColor(display["message_color"])
     score.draw(window)
-    
-    #just setting up stuff
+
     angle: float = physics["initial_angle"]
     speed: float = physics["initial_speed"]
     angle_step: float = physics["step_angle"]
     speed_step: float = physics["step_speed"]
-    speed_min: float = physics["min_speed"]
-    speed_max: float = physics["max_speed"]
+    minimum_speed: float = physics["min_speed"]
+    maximum_speed: float = physics["max_speed"]
     arrow_scale: float = physics["scale_arrow"]
     origin = Point(*character.hand())
-    arrow = draw_bow(window, origin, angle, speed, arrow_scale, hud["aim_color"], None)
+    arrow = draw_bow(window, origin, angle, speed, arrow_scale, display["aim_color"], None)
 
-    state = "building" #three states goinf from building to playing to won
+    state = "building"
     points: list[tuple[float, float]] = []
     preview: list[Circle | Line] = []
     player_shape: PhysicalBody | None = None
@@ -99,7 +97,7 @@ def run_scenario_4() -> None:
             buttons["done"].deactivate()
             if state == "playing":
                 state = "building"
-                message.setText(f"Clica na zona azul para por pontos (max {max_points}), depois Pronto")
+                message.setText(building_message)
             score.setText(f"Tiros: {shots}   Acertos: {hits}   Pontos: {len(points)}")
 
         elif state == "building":
@@ -113,35 +111,33 @@ def run_scenario_4() -> None:
                 for drawing in preview:
                     drawing.undraw()
                 preview = []
-                player_shape = PhysicalBody(window, points, hud["shape_color"], restitution)
+                player_shape = PhysicalBody(window, points, display["shape_color"], restitution)
                 shapes.append(player_shape)
                 state = "playing"
                 message.setText("Setas para mirar, espaco para disparar")
 
-            elif click is not None and len(points) < max_points:
-                click_x, click_y = click.getX(), click.getY()
-                inside = build_x_min <= click_x <= build_x_max and build_y_min <= click_y <= build_y_max
+            elif click is not None and len(points) < maximum_points:
+                click_x = click.getX()
+                click_y = click.getY()
+                inside = build_left <= click_x <= build_right and build_bottom <= click_y <= build_top
                 far_enough = True
                 if len(points) > 0:
                     last_x, last_y = points[-1]
-                    far_enough = abs(click_x - last_x) + abs(click_y - last_y) >= min_point_distance 
+                    far_enough = abs(click_x - last_x) + abs(click_y - last_y) >= minimum_point_distance
                 if inside and far_enough:
                     if len(points) > 0:
                         edge = Line(Point(*points[-1]), click)
-                        edge.setOutline(hud["point_color"])
+                        edge.setOutline(display["point_color"])
                         edge.draw(window)
                         preview.append(edge)
                     dot = Circle(click, physics["point_radius"])
-                    dot.setFill(hud["point_color"])
+                    dot.setFill(display["point_color"])
                     dot.draw(window)
                     preview.append(dot)
                     points.append((click_x, click_y))
 
-            if state == "building":
-                if len(points) >= 3:
-                    buttons["done"].activate()
-                else:
-                    buttons["done"].deactivate()
+            if state == "building" and len(points) >= 3:
+                buttons["done"].activate()
             else:
                 buttons["done"].deactivate()
             score.setText(f"Tiros: {shots}   Acertos: {hits}   Pontos: {len(points)}")
@@ -154,10 +150,10 @@ def run_scenario_4() -> None:
             angle = max(0, angle - angle_step)
             changed = True
         elif key == "Right":
-            speed = min(speed_max, speed + speed_step)
+            speed = min(maximum_speed, speed + speed_step)
             changed = True
         elif key == "Left":
-            speed = max(speed_min, speed - speed_step)
+            speed = max(minimum_speed, speed - speed_step)
             changed = True
         elif key == "space" and state == "playing":
             flying.append(Ball(window, ball_settings, Point(*character.hand()), angle, speed))
@@ -165,12 +161,12 @@ def run_scenario_4() -> None:
             score.setText(f"Tiros: {shots}   Acertos: {hits}   Pontos: {len(points)}")
 
         if changed:
-            arrow = draw_bow(window, origin, angle, speed, arrow_scale, hud["aim_color"], arrow)
+            arrow = draw_bow(window, origin, angle, speed, arrow_scale, display["aim_color"], arrow)
 
         for ball in flying[:]:
             ball.update(frame_time, shapes)
 
-            if ball.x < x_min - ball.radius or ball.x > x_max + ball.radius or ball.y - ball.radius <= ground_y:
+            if ball.x < window_left - ball.radius or ball.x > window_right + ball.radius:
                 ball.undraw()
                 flying.remove(ball)
                 continue
@@ -191,7 +187,7 @@ def run_scenario_4() -> None:
                 message.setText(f"Ganhaste! Tiros: {shots}   Pontos: {len(points)}")
 
         try:
-            update(fps)
+            update(frames_per_second)
         except GraphicsError:
             return
     window.close()
