@@ -47,7 +47,7 @@
     },
     
      "scenario3":{
-        "window": {"title": "Cenário 3", "width": 800, "height": 600, "background": "white",
+        "window": {"title": "Cenario 3", "width": 800, "height": 600, "background": "white",
                    "x_min": -10, "y_min": -10},
         "buttons": [ { "id": "quit", "center": [60, 505], "shape": "rect", "label": "QUIT", "width": 100, 
                     "heigth": 30 }],
