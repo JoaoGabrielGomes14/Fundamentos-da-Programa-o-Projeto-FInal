@@ -105,3 +105,5 @@ class Scenario():
     character: CharacterSettings | None = None
     targets: TargetSettings | None = None  #for exampple menu will not get these,
     trajectory_area: tuple[float, float, float, float] | None = None
+    build_area: tuple[float, float, float, float] | None = None  #where the user can click points in scenario 4
+    walls: tuple[tuple[tuple[float, float], ...], ...] = ()  #each wall is a list of points that becomes a physical body

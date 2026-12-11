@@ -258,3 +258,49 @@ class Ball():
         self.body.undraw()
 
 
+
+
+#a solid shape made from points (the walls of the map and the shape the user draws in scenario 4), the ball bounces off it
+class PhysicalBody():
+    def __init__(self, win: GraphWin, points: list[tuple[float, float]], fill: str, restitution: float) -> None:
+        self.points: list[tuple[float, float]] = points
+        self.restitution: float = restitution   #how much speed the ball keeps after bouncing, 1 = perfect bounce
+
+        polygon_points: list[Point] = []
+        for x, y in points:
+            polygon_points.append(Point(x, y))
+        self.shape: Polygon = Polygon(*polygon_points)
+        self.shape.setFill(fill)
+        self.shape.draw(win)
+
+    def bounce_ball(self, ball: Ball) -> None:
+        """for each edge find the closest point to the ball, if its closer than the radius push the ball out and reflect its velocity"""
+        for index in range(len(self.points)):
+            start_x, start_y = self.points[index]
+            end_x, end_y = self.points[(index + 1) % len(self.points)]   #the last edge connects back to the first point
+            edge_x = end_x - start_x
+            edge_y = end_y - start_y
+
+            projection = ((ball.x - start_x) * edge_x + (ball.y - start_y) * edge_y) / (edge_x * edge_x + edge_y * edge_y)
+            projection = max(0.0, min(1.0, projection))   #keep the closest point inside the edge
+            closest_x = start_x + projection * edge_x
+            closest_y = start_y + projection * edge_y
+
+            distance_x = ball.x - closest_x
+            distance_y = ball.y - closest_y
+            distance = math.sqrt(distance_x * distance_x + distance_y * distance_y)
+            if distance >= ball.radius:
+                continue
+
+            normal_x = distance_x / distance
+            normal_y = distance_y / distance
+            ball.x += normal_x * (ball.radius - distance)   #push the ball out so it sits on the surface
+            ball.y += normal_y * (ball.radius - distance)
+
+            normal_speed = ball.velocity_x * normal_x + ball.velocity_y * normal_y
+            if normal_speed < 0:   #only bounce if the ball is moving into the shape
+                ball.velocity_x -= (1 + self.restitution) * normal_speed * normal_x
+                ball.velocity_y -= (1 + self.restitution) * normal_speed * normal_y
+
+    def undraw(self) -> None:
+        self.shape.undraw()

@@ -19,7 +19,7 @@
                    "x_min": -10, "y_min": -10, "world_width": 220, "world_height": 165},
         "physics": {"fps": 30, "gravity":25, "initial_angle":45, "initial_speed":40,
                     "step_angle":2, "step_speed": 5, "min_angle":0, "max_angle":84,
-                    "min_speed": 20, "max_speed":160, "ball_radius":0.5, "ball_color": "yellow", 
+                    "min_speed": 20, "max_speed":160, "ball_radius":2, "ball_color": "yellow", 
                     "scale_arrow":0.2, "ground_y": 0    },
         "hud": {"score_position": [25, 135], "aim_color": "green", "score_color": "black"},
         "buttons": [
@@ -44,5 +44,33 @@
             {"id": "quit",  "shape": "rect", "label": "QUIT",     "center": [70, 280], "width": 100, "heigth": 36}
         ],
         "targets": {"radius": 12, "speed": 1, "fill": "darkblue", "image": null}
+    },
+
+    "scenario4": {
+        "window": {"title": "Cenario 4", "width": 640, "height": 480, "background": "white",
+                   "x_min": -10, "y_min": -10, "world_width": 220, "world_height": 165},
+        "physics": {"fps": 30, "gravity": 25, "substeps": 8, "restitution": 0.6, "ground_y": 0,
+                    "ball_radius": 1.5, "ball_color": "yellow",
+                    "initial_angle": 45, "initial_speed": 50, "step_angle": 2, "step_speed": 2,
+                    "min_speed": 20, "max_speed": 80, "scale_arrow": 0.2,
+                    "max_points": 6, "min_point_distance": 2, "point_radius": 1},
+        "hud": {"message_position": [150, 150], "score_position": [150, 142], "aim_color": "green",
+                "message_color": "black", "wall_color": "gray", "shape_color": "orange",
+                "build_area_color": "lightblue", "point_color": "red"},
+        "build_area": [20, 0, 200, 135],
+        "walls": [
+            [[100, 0], [105, 0], [105, 64], [100, 64]],
+            [[105, 60], [190, 60], [190, 64], [105, 64]],
+            [[202, 0], [207, 0], [207, 120], [202, 120]]
+        ],
+        "buttons": [
+            {"id": "quit",  "shape": "rect", "label": "QUIT",     "center": [5, 147],  "width": 22, "heigth": 10},
+            {"id": "undo",  "shape": "rect", "label": "Desfazer", "center": [30, 147], "width": 22, "heigth": 10},
+            {"id": "clear", "shape": "rect", "label": "Limpar",   "center": [55, 147], "width": 22, "heigth": 10},
+            {"id": "done",  "shape": "rect", "label": "Pronto",   "center": [80, 147], "width": 22, "heigth": 10}
+        ],
+        "character": {"position": [-3, 0], "height": 25, "color": "black"},
+        "targets": {"count": 2, "radius": 5, "lifetime": null,
+                    "spawn_area": [112, 6, 138, 45], "fill": "red", "image": null}
     }
 }

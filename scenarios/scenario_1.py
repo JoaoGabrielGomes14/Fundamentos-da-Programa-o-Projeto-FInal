@@ -5,24 +5,9 @@ from graphics import GraphicsError, Line, Point, Text, update
 from graphical_logic.classes import Button, Character, Target, Ball
 from config.types_config import BallSettings 
 from config.loader import load_scenario
-
-def draw_bow(window, origin: Point, angle: float, speed:float,
-             scale: float, color: str, old_arrow: Line |None)->Line:
-    #this function was made to create que an aim line, and i think that while the user is aiming i'll just get rid the "old arrow" by undrawing it: i'm not sure if this thing will work
-    # the length of seta is represented by the speed
-    if old_arrow is not None:
-        old_arrow.undraw()
-    radian = math.radians(angle)
-    end = Point(origin.getX() + speed * scale*math.cos(radian), 
-                origin.getY() + speed * scale * math.sin(radian))
-    arrow = Line(origin, end)
-    arrow.setArrow("last")
-    arrow.setOutline(color)
-    arrow.setWidth(3)
-    arrow.draw(window) 
-    return arrow 
-
-
+from graphical_logic.trajectory_math import draw_bow
+ 
+ 
 def run_scenario_1()-> None:
     scenario = load_scenario("scenario1")
     window = scenario.window.make_window()
@@ -45,8 +30,9 @@ def run_scenario_1()-> None:
         collides = False
         ) 
 
+    
 
-    button = {b.id: Button(window,b) for b in scenario.buttons}
+    button = {button.id: Button(window,button) for button in scenario.buttons}
     character =Character(window,scenario.character)
     targets = [Target(window, scenario.targets) for i in range (scenario.targets.count) ]
 
