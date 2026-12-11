@@ -21,7 +21,7 @@
                     "step_angle":2, "step_speed": 5, "min_angle":0, "max_angle":84,
                     "min_speed": 20, "max_speed":160, "ball_radius":2, "ball_color": "yellow", 
                     "scale_arrow":0.2, "ground_y": 0    },
-        "hud": {"score_position": [25, 135], "aim_color": "green", "score_color": "black"},
+        "hud": {"score_position": [5, 135], "aim_color": "green", "score_color": "black"},
         "buttons": [
             {"id": "quit", "shape": "rect", "label": "QUIT", "center": [5, 147], "width": 22, "heigth": 10}
         ],
