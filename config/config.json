@@ -99,7 +99,7 @@
         ],
         "character": {"position": [-3, 0], "height": 25, "color": "black"},
         "targets": {"count": 2, "radius": 5, "lifetime": null,
-                    "spawn_area": [112, 6, 138, 45], "fill": "red", "image": null}
+                    "spawn_area": [112, 6, 138, 45], "fill": "red", "image": "images/chicken_project.png"}
     } 
 
 }
