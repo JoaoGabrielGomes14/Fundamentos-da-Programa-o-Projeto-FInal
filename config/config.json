@@ -45,8 +45,35 @@
         ],
         "targets": {"radius": 12, "speed": 1, "fill": "darkblue", "image": "images/fish_project.png"}
     },
+    
+     "scenario3":{
+        "window": {"title": "Cenário 3", "width": 800, "height": 600, "background": "white",
+                   "x_min": -10, "y_min": -10},
+        "buttons": [ { "id": "quit", "center": [60, 505], "shape": "rect", "label": "QUIT", "width": 100, 
+                    "heigth": 30 }],
+        "character": { "position": [60, 50], "height": 80 },
+        "targets": { "radius": 15, "count": 2, "speed": 1, "fill": "red" },
+        "trajectory_area": [350, 100, 700, 500],
+        "physics": {"fps": 60, "gravity": 500, "substeps": 4, "ground_y": 50, "ball_radius": 6, "ball_color": "red", "initial_angle": 45, "initial_speed": 400,
+                    "step_angle": 3, "step_speed": 25, "min_speed": 100, "max_speed": 900, "scale_arrow": 0.2, "number_points": 50,  "projectiles": 10, "scores_file": "pontuacoes.txt"},
+        "hud": { "score_position": [60, 570], "ammo_position": [60, 540], "text_color": "black",
+                 "aim_color": "green"} 
+    },
+   
+    "scenario3_save": {
+        "window": { "width": 400, "height": 250, "title": "Saving...", "background": "white", "x_min": 0, "y_min": 0 },
+        "buttons": [{ "id": "yes", "center": [130, 70], "shape": "rect", "label": "YES", "width": 100, "heigth": 40 },
+                    { "id": "no", "center": [270, 70], "shape": "rect", "label": "NO", "width": 100, "heigth": 40 }],
+        "hud": { "title": "Guardar Resultados?", "title_position": [200, 200],
+                "score_label": "Final Score:", "score_position": [200, 150]}
+},
 
-    "scenario4": {
+    "scenario3_name": { "window": { "width": 400, "height": 250, "title": "Nome do jogador", "background": "white", "x_min": 0, "y_min": 0 },
+        "buttons": [{ "id": "save", "center": [200, 60], "shape": "rect", "label": "Guardar", "width": 100, "heigth": 40 }],
+        "hud": {"label": "Nome:", "label_position": [200, 200], "entry_position": [200, 150], "entry_width": 20 }},
+    
+    
+        "scenario4": {
         "window": {"title": "Cenario 4", "width": 640, "height": 480, "background": "white",
                    "x_min": -10, "y_min": -10, "world_width": 220, "world_height": 165},
         "physics": {"fps": 30, "gravity": 25, "substeps": 8, "restitution": 0.6, "ground_y": 0,
@@ -73,4 +100,6 @@
         "targets": {"count": 2, "radius": 5, "lifetime": null,
                     "spawn_area": [112, 6, 138, 45], "fill": "red", "image": "images/chicken_project.png"}
     }
+
 }
+    
