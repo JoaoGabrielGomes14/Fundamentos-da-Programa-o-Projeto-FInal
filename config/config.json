@@ -27,7 +27,7 @@
         ],
         "character": {"position": [-3, 0], "height": 25, "color": "black"},
         "targets": {"count": 2, "radius": 5, "lifetime": 3,
-                    "spawn_area": [60, 20, 195, 140], "fill": "blue", "image": null}
+                    "spawn_area": [60, 20, 195, 140], "fill": "blue", "image": "images/squid_project.png"}
     },
 
     "scenario2": {
@@ -43,7 +43,7 @@
             {"id": "load",  "shape": "rect", "label": "Carregar", "center": [70, 325], "width": 100, "heigth": 36},
             {"id": "quit",  "shape": "rect", "label": "QUIT",     "center": [70, 280], "width": 100, "heigth": 36}
         ],
-        "targets": {"radius": 12, "speed": 1, "fill": "darkblue", "image": null}
+        "targets": {"radius": 12, "speed": 1, "fill": "darkblue", "image": "images/fish_project.png"}
     },
 
     "scenario4": {
@@ -71,6 +71,6 @@
         ],
         "character": {"position": [-3, 0], "height": 25, "color": "black"},
         "targets": {"count": 2, "radius": 5, "lifetime": null,
-                    "spawn_area": [112, 6, 138, 45], "fill": "red", "image": null}
+                    "spawn_area": [112, 6, 138, 45], "fill": "red", "image": "images/chicken_project.png"}
     }
 }

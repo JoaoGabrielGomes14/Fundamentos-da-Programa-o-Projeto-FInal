@@ -1,6 +1,6 @@
-##make a game where we introduce the new class as a stationary object, we will add button to draw points on the screen
-#then connect those points into a new phisical object, and apply phisics to that object, the point is that the user will have
-#to draw a shape that helps them hit the targets. kinda like brain lines
+#scenario 4 , one new class, phisical boayd, we draw the body and then it interatics with otehr bojects such as ball:wq
+
+
 from graphics import Circle, GraphicsError, Line, Point, Rectangle, Text, update
 from config.loader import load_scenario
 from config.types_config import BallSettings
@@ -33,7 +33,7 @@ def run_scenario_4() -> None:
         collides=True
     )
 
-    build_box = Rectangle(Point(build_x_min, build_y_min), Point(build_x_max, build_y_max))  #where the user can put points
+    build_box = Rectangle(Point(build_x_min, build_y_min), Point(build_x_max, build_y_max))  #where you can draw
     build_box.setOutline(hud["build_area_color"])
     build_box.draw(window)
 
@@ -57,8 +57,8 @@ def run_scenario_4() -> None:
     score = Text(Point(*hud["score_position"]), "Tiros: 0   Acertos: 0   Pontos: 0")
     score.setTextColor(hud["message_color"])
     score.draw(window)
-
-    #setting of the arrow, same as scenario 1
+    
+    #just setting up stuff
     angle: float = physics["initial_angle"]
     speed: float = physics["initial_speed"]
     angle_step: float = physics["step_angle"]
@@ -69,9 +69,9 @@ def run_scenario_4() -> None:
     origin = Point(*character.hand())
     arrow = draw_bow(window, origin, angle, speed, arrow_scale, hud["aim_color"], None)
 
-    state = "building"   #building -> playing -> won
+    state = "building" #three states goinf from building to playing to won
     points: list[tuple[float, float]] = []
-    preview: list[Circle | Line] = []   #the dots and lines shown while the user is choosing points
+    preview: list[Circle | Line] = []
     player_shape: PhysicalBody | None = None
     shots = 0
     hits = 0
@@ -104,10 +104,10 @@ def run_scenario_4() -> None:
 
         elif state == "building":
             if buttons["undo"].clicked(click) and len(points) > 0:
-                preview.pop().undraw()   #the dot of the last point
+                preview.pop().undraw()
                 points.pop()
                 if len(points) > 0:
-                    preview.pop().undraw()   #the line that went to that point
+                    preview.pop().undraw()
 
             elif buttons["done"].clicked(click):
                 for drawing in preview:
@@ -124,7 +124,7 @@ def run_scenario_4() -> None:
                 far_enough = True
                 if len(points) > 0:
                     last_x, last_y = points[-1]
-                    far_enough = abs(click_x - last_x) + abs(click_y - last_y) >= min_point_distance  #two equal points would make an edge with length 0
+                    far_enough = abs(click_x - last_x) + abs(click_y - last_y) >= min_point_distance 
                 if inside and far_enough:
                     if len(points) > 0:
                         edge = Line(Point(*points[-1]), click)
@@ -170,7 +170,6 @@ def run_scenario_4() -> None:
         for ball in flying[:]:
             ball.update(frame_time, shapes)
 
-            #out of the window or touched the ground = miss
             if ball.x < x_min - ball.radius or ball.x > x_max + ball.radius or ball.y - ball.radius <= ground_y:
                 ball.undraw()
                 flying.remove(ball)
