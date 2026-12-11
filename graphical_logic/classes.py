@@ -151,7 +151,6 @@ class Character():
         self.x = point.getX()
         self.y = point.getY()
 
-
 class Target():
     def __init__(self, win: GraphWin, settings: TargetSettings, path: list[Point] | None = None) -> None:
         self.win: GraphWin = win
@@ -205,12 +204,12 @@ class Target():
             self.body.undraw()
         self.visible = False
 
-    def hit_by(self, x: float, y: float) -> bool:
+    def hit_by(self, x: float, y: float, ball_radius: float = 0.0) -> bool:
         if not self.visible:
             return False
         dx = x - self.center.getX()
         dy = y - self.center.getY()
-        return dx * dx + dy * dy <= self.settings.radius ** 2
+        return dx * dx + dy * dy <= (self.settings.radius + ball_radius) ** 2
 
     def tick(self, dt: float) -> None:
         """for the target to disapear, (if it has a limited lifetime)"""
@@ -222,7 +221,6 @@ class Target():
 
     def undraw(self) -> None:
         self.hide()
-
 
 class Ball():
     def __init__(self, win: GraphWin, settings: BallSettings, start: Point, angle_degrees: float, speed: float) -> None:
