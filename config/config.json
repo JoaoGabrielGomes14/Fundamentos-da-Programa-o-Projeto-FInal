@@ -1,7 +1,7 @@
 {
     "menu": {
         "window": {"title": "Main Menu", "width": 400, "height": 600,
-                   "background": "black", "x_min": 0, "y_min": 0},
+                   "background": "darkgreen", "x_min": 0, "y_min": 0},
         "button_style": {"fill": "lightgray", "text_size": 14},
         "buttons": [
             {"id": "1",     "shape": "diamond", "label": "1",     "center": [130, 450], "width": 100, "heigth": 100},
